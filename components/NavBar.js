@@ -52,8 +52,8 @@ emits: ['navigate', 'login-success', 'logout'],
       <span v-if="username">{{ username }}</span>
       
 <login-logout
-  @login-success="$emit('login-success', $event)"
-  @logout="$emit('logout')"
+  @login-success="username = $event; $emit('login-success', $event)"
+  @logout="username = ''; $emit('logout')"
 ></login-logout>
     </header>
   `
