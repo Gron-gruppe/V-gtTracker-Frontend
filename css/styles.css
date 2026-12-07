@@ -348,6 +348,31 @@ body { background: var(--tan); }
   padding: 4px 12px;
 }
 .btn-reuse:hover { filter: brightness(0.92); }
+
+.hist-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.hist-actions-row {
+  display: flex;
+  gap: 6px;
+}
+.hist-day-box {
+  border: 2px solid #000;
+  border-radius: 24px;
+  padding: 16px 24px 24px;
+  margin-bottom: 28px;
+}
+
+.hist-day {
+  font-size: 24px;
+  margin: 0 0 20px;
+  padding: 0;
+  border: none;
+}
 /* Login-modal */
 .modal-box.login-modal {
   padding: 28px;

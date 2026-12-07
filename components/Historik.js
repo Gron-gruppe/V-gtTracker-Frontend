@@ -42,7 +42,7 @@ app.component('Historik', {
       const body = MealStorage.toBody(saved.name, saved.items)
 
       MealApi.create(body).then(() => {
-        this.loadMeals
+        this.loadMeals()
       }).catch(err => { 
         console.error('Kunne ikke genbruge måltidet:', err)
         alert('Måltidet kunne ikke genbruges')
