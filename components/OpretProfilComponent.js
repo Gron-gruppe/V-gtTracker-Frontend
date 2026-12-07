@@ -60,6 +60,7 @@ data(){
                 this.Password="",
                 this.CheckPassword=""
                 
+                this.$GoToPage('index.html') 
             })
             
         }
