@@ -120,6 +120,7 @@ app.component('LoginLogout', {
       this.password = '';
 
       this.$emit('logout');
+      this.$GoToPage('index.html');
     }
   }
 });
