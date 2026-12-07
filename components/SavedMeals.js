@@ -2,7 +2,7 @@ app.component('SavedMeals', {
   props: {
     savedMeals: { type: Array, required: true }
   },
-  emits: ['delete-meal', 'edit-meal'],
+  emits: ['delete-meal', 'edit-meal', 'reuse-meal'],
 
   computed: {
     groups() {
@@ -43,7 +43,7 @@ app.component('SavedMeals', {
 
     <p v-if="!savedMeals.length" class="text-center text-muted">Ingen gemte måltider endnu</p>
 
-    <div v-for="group in groups" :key="group.label">
+    <div v-for="group in groups" :key="group.label" class="hist-day-box">
       <h3 class="hist-day">{{ group.label }}</h3>
 
       <template v-for="(meal, i) in group.meals" :key="meal.id">
@@ -52,10 +52,13 @@ app.component('SavedMeals', {
           <div class="hist-name-col">
             <div class="hist-name">{{ meal.name }}</div>
             <div class="hist-actions">
-              <button class="btn-edit" @click="$emit('edit-meal', meal.id)">Rediger</button>
-              <button class="btn-delete" @click="$emit('delete-meal', meal.id)">Slet</button>
+            <button class="btn-reuse" @click="$emit('reuse-meal', meal.id)">Brug igen</button>
+            <div class="hist-actions-row">
+            <button class="btn-edit" @click="$emit('edit-meal', meal.id)">Rediger</button>
+            <button class="btn-delete" @click="$emit('delete-meal', meal.id)">Slet</button>
             </div>
           </div>
+        </div>
 
           <div class="hist-card">
             <h6>Ingredienser</h6>
