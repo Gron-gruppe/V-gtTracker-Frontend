@@ -2,7 +2,7 @@ app.component('SavedMeals', {
   props: {
     savedMeals: { type: Array, required: true }
   },
-  emits: ['delete-meal', 'edit-meal'],
+  emits: ['delete-meal', 'edit-meal', 'reuse-meal'],
 
   computed: {
     groups() {
@@ -52,6 +52,7 @@ app.component('SavedMeals', {
           <div class="hist-name-col">
             <div class="hist-name">{{ meal.name }}</div>
             <div class="hist-actions">
+              <button class="btn-reuse" @click="$emit('reuse-meal', meal.id)">Genbrug</button>
               <button class="btn-edit" @click="$emit('edit-meal', meal.id)">Rediger</button>
               <button class="btn-delete" @click="$emit('delete-meal', meal.id)">Slet</button>
             </div>

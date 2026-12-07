@@ -338,6 +338,16 @@ body { background: var(--tan); }
   min-width: 260px;
   flex: 0 0 260px;
 }
+.btn-reuse,
+.panel .btn-reuse {
+  background: var(--olive);
+  color: #fff;
+  font-weight: bold;
+  border: 2px solid #6f8f3b;
+  border-radius: 8px;
+  padding: 4px 12px;
+}
+.btn-reuse:hover { filter: brightness(0.92); }
 /* Login-modal */
 .modal-box.login-modal {
   padding: 28px;
