@@ -6,6 +6,11 @@ app.component('Forside', {
       username: sessionStorage.getItem('currentUsername') || ''
     };
   },
+  methods: {
+    openLogin() {
+  document.getElementById('open-login-button')?.click();
+},
+  },
   template: /*html*/ `
   <main class="vt-home">
     <section class="vt-hero">
@@ -22,7 +27,7 @@ app.component('Forside', {
     </section>
 
     <div class="vt-actions">
-      <button v-if="!isLoggedIn" class="vt-btn vt-btn-large vt-btn-filled" @click="$emit('navigate', 'login')">Log ind</button>
+      <button v-if="!isLoggedIn" class="vt-btn vt-btn-large vt-btn-filled" @click="openLogin">Log ind</button>
       <button v-if="!isLoggedIn" class="vt-btn vt-btn-large" @click="$GoToPage('OpretProfil.html')">Opret bruger</button>
     </div>
   </main>
