@@ -22,6 +22,8 @@ const app = Vue.createApp({
             pendingDelete: null,
             editingId: null,
             LoggedIn: false,
+            todayCalories: 0,
+            showGoalForm: false,
         }
     },
     methods: {
