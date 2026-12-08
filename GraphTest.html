@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ApexCharts CDN Example</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts@8.9.1/dist/apexcharts.min.js"></script>
+    <script src="js/main.js"></script>
+    
+</head>
+<body>
+
+  <div id="app">
+    <div>
+        <div id="chart"></div>
+        <script src="components/ClaudeMealGraph.js"></script>
+        <meal-graph></meal-graph>
+    </div>
+  </div>
+  
+
+  <script>app.mount('#app')</script>
+</body>
+</html>

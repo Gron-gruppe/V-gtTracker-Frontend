@@ -22,6 +22,9 @@ const app = Vue.createApp({
             pendingDelete: null,
             editingId: null,
             LoggedIn: false,
+            showWeekly: true,
+            showMonthly: false,
+            showYearly: false
         }
     },
     methods: {

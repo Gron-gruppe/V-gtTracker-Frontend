@@ -12,11 +12,19 @@
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <!-- Import axios.js -->
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts@8.9.1/dist/apexcharts.min.js"></script>
+    <script src="js/main.js"></script>
 </head>
 <body>
 <div id="app">
-    <nav-bar></nav-bar>
-      <div class="calc-page">
+  <nav-bar></nav-bar>
+  <div>
+      <div id="chart"></div>
+      <script src="components/ClaudeMealGraph.js"></script>
+      <meal-graph></meal-graph>
+  </div>
+  <div class="calc-page">
+    
     <historik></historik>
   </div>
 </div>
