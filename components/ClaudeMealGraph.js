@@ -1,10 +1,12 @@
 app.component('meal-graph', {
   template: /*html*/`
+  <div id="chart"></div>
     <div class="container mt-5">
       <div class="card mx-auto p-4 shadow" style="max-width: 4000px;">
         <div class="mb-3">
-          <button class="btn btn-primary me-2" @click="renderChart('week')">Uge</button>
-          <button class="btn btn-secondary" @click="renderChart('month')">Måned</button>
+          <button class="vt-btn btn-secondary" @click="renderChart('week')">Uge</button>
+          <button class="vt-btn btn-secondary" @click="renderChart('month')">Måned</button>
+          <button class="vt-btn btn-secondary" @click="renderChart('Year')">År</button>
         </div>
 
         <!-- Her kommer grafen ind -->
@@ -16,23 +18,39 @@ app.component('meal-graph', {
     return {
       calories: Array.from({ length: 31 }, (_, i) => i + 1),
       dates: Array.from({ length: 31 }, (_, i) => `${i + 1}/12`),
+      caloriesPerMonth:[],
+      months:[],
       chart: null
     }
   },
   methods: {
     renderChart(period) {
-      const count = period === 'week' ? 7 : this.calories.length
-      const series = [{ name: 'calories', data: this.calories.slice(0, count) }]
-      const categories = this.dates.slice(0, count)
+        const count = 0
+        const series = []
+        const categories = 0
+
+        if(period== 'week' || 'month')
+        {
+        count = period === 'week' ? 7 : this.calories.length
+        series = [{ name: 'calories', data: this.calories.slice(0, count) }]
+        categories = this.dates.slice(0, count)
+        }
+        else{
+            count = this.caloriesPerMonth.length
+            series = [{ name: 'calories', data: this.caloriesPerMonth.slice(0, count) }]
+            categories = this.months.slice(0,count)
+        }
 
       if (!this.chart) {
         this.chart = new window.ApexCharts(this.$refs.chart, {
           chart: { type: 'bar', height: 300 },
+          colors:['#88AD4D'],
           series,
           xaxis: { categories }
         })
         this.chart.render()
-      } else {
+      } 
+      else {
         this.chart.updateOptions({ series, xaxis: { categories } })
       }
     }
@@ -42,5 +60,14 @@ app.component('meal-graph', {
   },
   beforeUnmount() {
     if (this.chart) this.chart.destroy()
+  },
+  GetData(){
+    axios.get()
+    .then(response =>{
+        this.calories = response.data.calories
+        this.dates = response.data.dates
+        this.caloriesPerMonth = response.data.months
+        this.months = response.data.months
+    })
   }
 })
