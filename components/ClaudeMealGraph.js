@@ -18,20 +18,25 @@ app.component('meal-graph', {
     return {
       calories: Array.from({ length: 31 }, (_, i) => i + 1),
       dates: Array.from({ length: 31 }, (_, i) => `${i + 1}/12`),
+      dailyCalorieGoal: [],
       caloriesPerMonth:[],
       months:[],
+      monthlyCalorieGoal:[],
       chart: null
     }
   },
   methods: {
     renderChart(period) {
-        const count = 0
-        const series = []
-        const categories = 0
+        
 
-        if(period== 'week' || 'month')
+        if(period == 'week')
         {
-        count = period === 'week' ? 7 : this.calories.length
+        count = 7
+        series = [{ name: 'calories', data: this.calories.slice(0, count) }]
+        categories = this.dates.slice(0, count)
+        }
+        else if (period == 'month') {
+        count = this.dates.count
         series = [{ name: 'calories', data: this.calories.slice(0, count) }]
         categories = this.dates.slice(0, count)
         }
@@ -40,6 +45,8 @@ app.component('meal-graph', {
             series = [{ name: 'calories', data: this.caloriesPerMonth.slice(0, count) }]
             categories = this.months.slice(0,count)
         }
+
+
 
       if (!this.chart) {
         this.chart = new window.ApexCharts(this.$refs.chart, {
@@ -66,8 +73,11 @@ app.component('meal-graph', {
     .then(response =>{
         this.calories = response.data.calories
         this.dates = response.data.dates
+        this.dailyCalorieGoal = response.data.dailycaloriegoal
         this.caloriesPerMonth = response.data.months
         this.months = response.data.months
+        this.monthlyCalorieGoal = response.data.monthlyCalorieGoal
+        
     })
   }
 })
