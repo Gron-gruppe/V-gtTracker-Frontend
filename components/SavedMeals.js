@@ -28,12 +28,17 @@ app.component('SavedMeals', {
 
   methods: {
     totals(meal) {
-      return (meal.items || []).reduce((s, i) => ({
-        kcal: s.kcal + i.kcal,
-        protein: s.protein + i.protein,
-        carbs: s.carbs + i.carbs,
-        fat: s.fat + i.fat
-      }), { kcal: 0, protein: 0, carbs: 0, fat: 0 })
+    return (meal.mealItems || []).reduce((s, i) => ({
+        kcal: s.kcal + Number(i.kcal),
+        protein: s.protein + Number(i.protein),
+        carbs: s.carbs + Number(i.carbs),
+        fat: s.fat + Number(i.fat)
+      }), {
+        kcal: 0,
+        protein: 0,
+        carbs: 0,
+        fat: 0
+      })
     }
   },
 
@@ -62,7 +67,7 @@ app.component('SavedMeals', {
 
           <div class="hist-card">
             <h6>Ingredienser</h6>
-            <div class="hist-row" v-for="(item, n) in meal.items" :key="n">
+            <div class="hist-row" v-for="(item, n) in meal.mealItems" :key="item.id">
               <span>{{ item.name }}</span>
               <span>{{ Number(item.grams).toFixed(0) }}g</span>
             </div>

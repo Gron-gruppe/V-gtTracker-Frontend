@@ -39,7 +39,10 @@ app.component('Historik', {
     reuseMeal(id) {
       const saved = this.savedMeals.find(m => m.id === id)
       if (!saved) return
-      const body = MealStorage.toBody(saved.name, saved.items)
+      const body = MealStorage.toBody(
+    saved.name,
+    saved.mealItems || []
+  )
 
       MealApi.create(body).then(() => {
         this.loadMeals()

@@ -3,16 +3,29 @@ const MealStorage = {
         return {
             name: name.trim(),
             date: new Date().toISOString(),
-            items: items.map(i => ({
-                name: i.name, grams: i.grams, kcal: i.kcal,
-                protein: i.protein, carbs: i.carbs, fat: i.fat
+
+            mealItems: items.map(i => ({
+                name: String(i.name ?? ''),
+                grams: Number(i.grams ?? 0),
+                kcal: Number(i.kcal ?? 0),
+                protein: Number(i.protein ?? 0),
+                carbs: Number(i.carbs ?? 0),
+                fat: Number(i.fat ?? 0)
             }))
         }
     },
+
     totals(meal) {
-        return meal.items.reduce((s, i) => ({
-            kcal: s.kcal + i.kcal, protein: s.protein + i.protein,
-            carbs: s.carbs + i.carbs, fat: s.fat + i.fat
-        }), { kcal: 0, protein: 0, carbs: 0, fat: 0 })
+        return (meal.mealItems || []).reduce((s, i) => ({
+            kcal: s.kcal + Number(i.kcal),
+            protein: s.protein + Number(i.protein),
+            carbs: s.carbs + Number(i.carbs),
+            fat: s.fat + Number(i.fat)
+        }), {
+            kcal: 0,
+            protein: 0,
+            carbs: 0,
+            fat: 0
+        })
     }
 }
