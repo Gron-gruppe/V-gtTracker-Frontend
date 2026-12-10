@@ -63,6 +63,7 @@ app.component('meal-graph', {
     }
   },
   mounted() {
+    this.GetData()
     this.renderChart('week') // vis en graf med det samme
   },
   beforeUnmount() {
@@ -77,7 +78,6 @@ app.component('meal-graph', {
         this.caloriesPerMonth = response.data.months
         this.months = response.data.months
         this.monthlyCalorieGoal = response.data.monthlyCalorieGoal
-        
     })
   }
 })
