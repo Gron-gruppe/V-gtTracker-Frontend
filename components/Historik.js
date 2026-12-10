@@ -75,7 +75,19 @@ app.component('Historik', {
     },
 
     editSavedMeal(id) {
-      window.location.href = 'calculator.html?edit=' + id;
+      window.location.href = 'calculator.html?edit=' + id
+    },
+    reuseMeal(id) {
+      const saved = this.savedMeals.find(m => m.id === id)
+      if (!saved) return
+      const body = MealStorage.toBody(saved.name, saved.items)
+
+      MealApi.create(body).then(() => {
+        this.loadMeals()
+      }).catch(err => { 
+        console.error('Kunne ikke genbruge måltidet:', err)
+        alert('Måltidet kunne ikke genbruges')
+      })
     }
   },
 
@@ -85,12 +97,11 @@ app.component('Historik', {
         Log ind for at se dine måltider.
       </p>
 
-      <saved-meals
-        v-else
-        :saved-meals="savedMeals"
-        @delete-meal="deleteSavedMeal"
-        @edit-meal="editSavedMeal"
-      ></saved-meals>
+    <saved-meals v-else
+                 :saved-meals="savedMeals"
+                 @delete-meal="deleteSavedMeal"
+                 @edit-meal="editSavedMeal"
+                 @reuse-meal="reuseMeal"></saved-meals>
 
       <confirm-modal
         :show="confirmShow"
