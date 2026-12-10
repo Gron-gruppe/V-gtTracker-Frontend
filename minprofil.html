@@ -1,45 +1,163 @@
-
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8" />
-    <title>VægtTracker</title>
-    <!-- Import Styles -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <link rel="stylesheet" href="./css/styles.css" />
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&display=swap" rel="stylesheet">
-    <!-- Import Vue.js -->
-    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-    <!-- Import axios.js -->
-    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <meta charset="UTF-8" />
+  <title>VægtTracker</title>
+
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/apexcharts@8.9.1/dist/apexcharts.min.js"></script>
     <script src="js/main.js"></script>
 </head>
 <body>
-<div id="app">
-  <nav-bar></nav-bar>
-  <section class="calc-page">
-      <h1 class="text-center">Kalorie Oversigt</h1>
-      <script src="components/ClaudeMealGraph.js"></script>
-      <meal-graph></meal-graph>
-  </section>
+  <div id="app">
+    <nav-bar></nav-bar>
 
-  <div class="calc-page">
-    <historik></historik>
+    <div class="calc-page">
+      <section class="daily-goal-card">
+        <h2>Dagens kalorier ud af dagens mål</h2>
+
+        <p>{{ roundedTodayCalories }} / {{ calorieGoal || '—' }} kcal</p>
+
+        <div
+          class="daily-goal-track"
+          role="progressbar"
+          :aria-valuenow="progressPercent"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <div
+            class="daily-goal-fill"
+            :style="{ width: progressPercent + '%' }"
+          ></div>
+        </div>
+
+        <button
+          class="daily-goal-button"
+          type="button"
+          @click="showGoalForm = !showGoalForm"
+        >
+          {{ calorieGoal ? 'Skift mål' : 'Indstil mål' }}
+        </button>
+
+        <form v-if="showGoalForm" @submit.prevent="saveCalorieGoal">
+          <label for="calorie-goal">Kalorier pr. dag</label>
+          <input
+            id="calorie-goal"
+            class="form-control mb-3"
+            type="number"
+            min="1"
+            max="10000"
+            v-model.number="calorieGoal"
+            required
+          />
+
+          <button class="btn btn-primary" type="submit">Gem mål</button>
+        </form>
+
+        <p v-if="goalMessage" class="mt-3">{{ goalMessage }}</p>
+      </section>
+
+      <historik
+        @today-calories-updated="todayCalories = $event"
+      ></historik>
+    </div>
   </div>
-</div>
 
-<script>
-  const app = Vue.createApp({})
-  app.config.globalProperties.$GoToPage = p => { window.location.href = p }
-</script>
-<script src="./js/MealApi.js"></script>
-<script src="./components/MealStorage.js"></script>
-<script src="./components/NavBar.js"></script>
-<script src="./components/Login-Logout.js"></script>
-<script src="./components/SavedMeals.js"></script>
-<script src="./components/ConfirmModal.js"></script>
-<script src="./components/Historik.js"></script>
-<script>app.mount('#app')</script>
+  <script>
+    const apiUrl =
+      'https://weightapplication-eqbtc9cmajh8dsdt.swedencentral-01.azurewebsites.net/api/User/CalorieGoal';
+
+    const app = Vue.createApp({
+      data() {
+        return {
+          calorieGoal: null,
+          todayCalories: 0,
+          showGoalForm: false,
+          goalMessage: ''
+        };
+      },
+
+      computed: {
+        progressPercent() {
+          if (!this.calorieGoal || this.calorieGoal <= 0) return 0;
+
+          return Math.min(
+            100,
+            Math.round((this.todayCalories / this.calorieGoal) * 100)
+          );
+        },
+
+        roundedTodayCalories() {
+          return Math.round(this.todayCalories);
+        }
+      },
+
+      mounted() {
+        this.loadCalorieGoal();
+      },
+
+      methods: {
+        async loadCalorieGoal() {
+          const token = sessionStorage.getItem('jwtToken');
+
+          if (!token) {
+            this.goalMessage = 'Log ind for at se dit kaloriemål.';
+            return;
+          }
+
+          try {
+            const response = await axios.get(apiUrl, {
+              headers: { Authorization: `Bearer ${token}` }
+            });
+
+            this.calorieGoal = response.data;
+          } catch (error) {
+            this.goalMessage = 'Kunne ikke hente dit kaloriemål.';
+          }
+        },
+
+        async saveCalorieGoal() {
+          const token = sessionStorage.getItem('jwtToken');
+
+          if (!token) {
+            this.goalMessage = 'Log ind for at gemme dit kaloriemål.';
+            return;
+          }
+
+          try {
+            await axios.put(
+              apiUrl,
+              { calorieGoal: this.calorieGoal },
+              { headers: { Authorization: `Bearer ${token}` } }
+            );
+
+            this.goalMessage = 'Kaloriemålet er gemt.';
+            this.showGoalForm = false;
+          } catch (error) {
+            this.goalMessage = 'Kunne ikke gemme kaloriemålet.';
+          }
+        }
+      }
+    });
+
+    app.config.globalProperties.$GoToPage = p => {
+      window.location.href = p;
+    };
+  </script>
+
+  <script src="./js/MealApi.js"></script>
+  <script src="./components/MealStorage.js"></script>
+  <script src="./components/NavBar.js"></script>
+  <script src="./components/Login-Logout.js"></script>
+  <script src="./components/SavedMeals.js"></script>
+  <script src="./components/ConfirmModal.js"></script>
+  <script src="./components/Historik.js"></script>
+
+  <script>app.mount('#app')</script>
 </body>
 </html>

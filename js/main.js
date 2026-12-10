@@ -22,6 +22,8 @@ const app = Vue.createApp({
             pendingDelete: null,
             editingId: null,
             LoggedIn: false,
+            todayCalories: 0,
+            showGoalForm: false,
             showWeekly: true,
             showMonthly: false,
             showYearly: false
@@ -131,7 +133,7 @@ editSavedMeal(id) {
     const saved = this.savedMeals.find(m => m.id === id)
     if (!saved) return
     this.mealName = saved.name
-    this.meal = saved.items.map(i => ({ ...i }))
+    this.meal = (saved.mealItems || []).map(i => ({ ...i }))
     this.editingId = id
 },
 cancelEdit() {
