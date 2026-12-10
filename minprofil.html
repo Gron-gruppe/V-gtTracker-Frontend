@@ -19,7 +19,7 @@
       <section class="daily-goal-card">
         <h2>Dagens kalorier ud af dagens mål</h2>
 
-        <p>{{ roundedTodayCalories }} / {{ calorieGoal || '—' }} kcal</p>
+        <p>{{ roundedTodayCalories }} / {{ calorieGoal || '—' }} kalorier</p>
 
         <div
           class="daily-goal-track"
@@ -97,6 +97,7 @@
 
       mounted() {
         this.loadCalorieGoal();
+        this.gettodayCalories();
       },
 
       methods: {
@@ -117,6 +118,18 @@
           } catch (error) {
             this.goalMessage = 'Kunne ikke hente dit kaloriemål.';
           }
+        },
+          gettodayCalories() { const mail = sessionStorage.getItem('userEmail');
+          axios.get('https://weightapplication-eqbtc9cmajh8dsdt.swedencentral-01.azurewebsites.net/GetDailyCalories/' + sessionStorage.getItem('currentEmail'), {
+            headers: { Authorization: `Bearer ${sessionStorage.getItem('jwtToken')}` }
+          })
+            .then(response => {
+              console.log(response.data);
+              this.todayCalories = response.data.totalCalories;
+            })
+            .catch(error => {
+              console.error('Fejl ved hentning af dagens kalorier:', error);
+            });
         },
 
         async saveCalorieGoal() {

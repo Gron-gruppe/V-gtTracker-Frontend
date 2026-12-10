@@ -91,11 +91,13 @@ saveMeal() {
         this.mealName = ''
         this.meal = []
         this.editingId = null
+         this.gettodayCalories()
         alert('Måltidet er gemt')
     }).catch(err => {
         console.error('Kunne ikke gemme:', err)
         alert('Måltidet kunne ikke gemmes')
     })
+
 },
         removeIngredient(index) {
             const item = this.meal[index]
