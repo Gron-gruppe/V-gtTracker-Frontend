@@ -41,10 +41,6 @@ emits: ['navigate', 'login-success', 'logout'],
 
       <span class="vt-title">VægtTracker</span>
 
-      <button class="vt-link" @click="go('indstillinger')">
-        Indstillinger
-      </button>
-
       <button id="open-signup-button" v-if="!username" class="vt-btn" @click="$GoToPage('OpretProfil.html')">
         Opret bruger
       </button>

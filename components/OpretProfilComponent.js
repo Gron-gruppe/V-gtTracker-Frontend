@@ -11,23 +11,23 @@ template:
                 v-model="Username">
             </div>
         <div class="mb-3">
-            <label class="form-label">email</label>
+            <label class="form-label">Email</label>
             <input class="form-control"
             type="email" v-model="Email">
         </div>
             <div class="mb-3">
-                <label class="form-label">password</label>
+                <label class="form-label">Password</label>
                 <input class="form-control"
                 type="password" v-model="Password">
             </div>
             <div class="mb-3">
-                <label class="form-label">genskriv password</label>
+                <label class="form-label">Gentag password</label>
                 <input class="form-control"
                 type="password" v-model="CheckPassword">
 
             </div>
               <button class="btn btn-primary w-100"
-            @click="CreateUser"> opret profil
+            @click="CreateUser"> Opret profil
         </button>
         </div>
     </div>
