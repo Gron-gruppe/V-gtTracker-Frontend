@@ -13,7 +13,13 @@ app.component('Historik', {
   },
   methods: {
     loadMeals() {
-      MealApi.getAll().then(list => { this.savedMeals = list })
+    return MealApi.getAll()
+        .then(list => {
+            this.savedMeals = list
+        })
+        .catch(error => {
+            console.error('Kunne ikke hente måltider:', error)
+        })
     },
     deleteSavedMeal(id) {
       const saved = this.savedMeals.find(m => m.id === id)
@@ -23,10 +29,23 @@ app.component('Historik', {
       this.confirmShow = true
     },
     confirmDelete() {
-      if (this.pendingId !== null) {
-        MealApi.remove(this.pendingId).then(() => this.loadMeals())
-      }
-      this.cancelDelete()
+    if (this.pendingId === null) return
+
+    const id = this.pendingId
+
+    MealApi.remove(id)
+        .then(() => {
+            this.cancelDelete()
+            return this.loadMeals()
+        })
+        .catch(error => {
+            console.error('Kunne ikke slette måltidet:', error)
+            console.error('Status:', error.response?.status)
+            console.error('Backend-svar:', error.response?.data)
+
+            alert('Måltidet kunne ikke slettes')
+            this.cancelDelete()
+        })
     },
     cancelDelete() {
       this.confirmShow = false

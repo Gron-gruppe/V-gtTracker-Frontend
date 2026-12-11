@@ -126,10 +126,25 @@ saveMeal() {
         },
 editSavedMeal(id) {
     const saved = this.savedMeals.find(m => m.id === id)
-    if (!saved) return
+
+    if (!saved) {
+        console.error('Kunne ikke finde måltid med id:', id)
+        return
+    }
+
     this.mealName = saved.name
-    this.meal = (saved.mealItems || []).map(i => ({ ...i }))
-    this.editingId = id
+    this.meal = (saved.mealItems || []).map(item => ({
+        id: item.id,
+        mealId: item.mealId,
+        name: item.name,
+        grams: Number(item.grams),
+        kcal: Number(item.kcal),
+        protein: Number(item.protein),
+        carbs: Number(item.carbs),
+        fat: Number(item.fat)
+    }))
+
+    this.editingId = saved.id
 },
 cancelEdit() {
     this.mealName = ''
